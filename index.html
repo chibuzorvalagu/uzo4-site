@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzo 4 — Drive Smarter Every Shift</title>
+  <meta name="description" content="Stop Guessing Surges. Stop Overpaying Taxes. Drive Smarter Every Shift with Uzo 4." />
+  <style>
+    :root {
+      --bg: #050706;
+      --card: #0e1310;
+      --border: #1e2a23;
+      --text: #f3f6f4;
+      --muted: #98a69e;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(5, 7, 6, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .badge-u4 {
+      background: var(--green);
+      color: #041108;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+      margin: 0 auto 16px;
+    }
+    h1 span { color: var(--green); }
+    .sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .cta-box label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .form-row { flex-direction: row; }
+    }
+    input[type="email"] {
+      flex: 1;
+      background: #060907;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input[type="email"]:focus { border-color: var(--green); }
+    button {
+      background: var(--green);
+      color: #031107;
+      border: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { background: var(--green-dark); }
+    .helper {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .status-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+      font-size: 0.86rem;
+    }
+    .wire {
+      margin: 26px auto 0;
+      max-width: 680px;
+      background: #0b100d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .wire-tag {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .section { padding: 36px 0; }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <span class="badge-u4">U4</span>
+        <span>Uzo 4</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">Android Closed Beta • US Drivers</div>
+      <h1>Stop Guessing Surges. Stop Overpaying Taxes. <span>Drive Smarter Every Shift.</span></h1>
+      <p class="sub">
+        Uzo 4 is the built-for-drivers co-pilot combining instant trip math, grounded corridor strategy, receipt-backed tax logs, and driver wellness in one clean mobile workspace.
+      </p>
+
+      <div class="cta-box">
+        <form id="betaForm">
+          <label for="testerEmail">Join the Android Closed Test (Google Play Email)</label>
+          <div class="form-row">
+            <input id="testerEmail" name="email" type="email" placeholder="you@gmail.com" required />
+            <button type="submit">Request Beta Access</button>
+          </div>
+          <p class="helper">Use your Google Play account email so we can whitelist your Android device.</p>
+          <div id="statusMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="wire">
+        <span class="wire-tag">UZO WIRE</span>
+        <span>Know your hourly net and per-mile floor before accepting long deadhead runs.</span>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Built for Real Shifts</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Ride &amp; Reserve Analyzer</h3>
+          <p>Break down net hourly pay, per-mile floors, and return-to-base deadhead costs before committing to a trip.</p>
+        </div>
+        <div class="card">
+          <h3>Grounded Corridor Strategy</h3>
+          <p>Plan shift windows with realistic local demand reads instead of chasing fading surge ghosts.</p>
+        </div>
+        <div class="card">
+          <h3>Tax Log &amp; Proof Vault</h3>
+          <p>Capture fuel, maintenance, and shift expense records cleanly so tax season never catches you scrambling.</p>
+        </div>
+        <div class="card">
+          <h3>Uzo Academy &amp; Orbit</h3>
+          <p>Sharpen your Road IQ, protect your back with quick driver stretches, and organize repeat private contacts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 Uzo 4. All rights reserved.</span>
+      <div class="foot-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Use</a>
+        <a href="mailto:chibuzorvalagu@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("betaForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("testerEmail").value.trim();
+      const msg = document.getElementById("statusMsg");
+      if (!email) return;
+      const subject = encodeURIComponent("Uzo 4 Android Beta Tester Request");
+      const body = encodeURIComponent("Please add my Google Play email to the Uzo 4 closed test:\n\n" + email);
+      msg.style.display = "block";
+      msg.textContent = "Opening your email app to confirm " + email + " for the Uzo 4 Android closed test...";
+      window.location.href = "mailto:chibuzorvalagu@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
