@@ -318,17 +318,18 @@
       font-size: 0.86rem;
     }
 
-    /* Fixed Bottom Uzo Wire Dock */
+    /* Fixed Bottom Green Uzo Wire Ticker */
     .wire-dock {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: rgba(8, 12, 10, 0.96);
-      border-top: 1px solid rgba(245, 158, 11, 0.35);
-      backdrop-filter: blur(12px);
-      padding: 10px 14px;
+      background: var(--green);
+      color: #050706;
+      border-top: 2px solid #050706;
+      padding: 9px 12px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.65);
     }
 
     .wire-dock-inner {
@@ -337,26 +338,55 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 0.82rem;
-      color: var(--text);
+      overflow: hidden;
     }
 
     .wire-tag {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--amber);
-      font-weight: 800;
+      background: #050706;
+      color: var(--green);
+      font-weight: 900;
       font-size: 0.7rem;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .wire-copy {
-      color: var(--muted);
-      line-height: 1.35;
+    .wire-track-wrap {
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .wire-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #050706;
+      will-change: transform;
+      animation: uzoWireScroll 22s linear infinite;
+    }
+
+    .wire-dock:hover .wire-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes uzoWireScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wire-track {
+        animation: none;
+      }
     }
 
     /* Why Switch Strip */
@@ -592,7 +622,7 @@
 
     @media (max-width: 600px) {
       body {
-        padding-bottom: 82px;
+        padding-bottom: 78px;
       }
 
       .wrap {
@@ -613,8 +643,8 @@
         font-size: 0.76rem;
       }
 
-      .wire-dock-inner {
-        font-size: 0.76rem;
+      .wire-track {
+        font-size: 0.78rem;
       }
     }
 
@@ -884,11 +914,21 @@
     </div>
   </footer>
 
-  <!-- Fixed Bottom Uzo Wire Bar -->
+  <!-- Fixed Bottom Green Uzo Wire Ticker -->
+  <!-- EDIT HERE: UZO WIRE MESSAGES (update text inside each span and keep both sets matched for seamless scrolling) -->
   <div class="wire-dock" role="region" aria-label="Uzo Wire">
     <div class="wire-dock-inner">
       <span class="wire-tag">UZO WIRE</span>
-      <span class="wire-copy">Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
+      <div class="wire-track-wrap">
+        <div class="wire-track">
+          <span>Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
+          <span>Stage smart, skip deadhead traps, and snap every fuel and maintenance receipt for tax time.</span>
+          <span>Android Closed Beta live on Google Play for approved testers. Zero driver account logins required.</span>
+          <span aria-hidden="true">Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
+          <span aria-hidden="true">Stage smart, skip deadhead traps, and snap every fuel and maintenance receipt for tax time.</span>
+          <span aria-hidden="true">Android Closed Beta live on Google Play for approved testers. Zero driver account logins required.</span>
+        </div>
+      </div>
     </div>
   </div>
 
