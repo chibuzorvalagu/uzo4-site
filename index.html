@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Uzo 4 — Drive Smarter Every Shift</title>
+  <title>Uzo 4 — Never Drive Alone | Drive Smarter Every Shift</title>
   <meta name="description" content="Stop Guessing Surges. Stop Overpaying Taxes. Drive Smarter Every Shift with Uzo 4." />
   <style>
     :root {
       --bg: #050706;
       --card: #0e1310;
+      --card-elevated: #121915;
       --border: #1e2a23;
       --text: #f3f6f4;
       --muted: #98a69e;
       --green: #22c55e;
       --green-dark: #16a34a;
       --amber: #f59e0b;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -25,15 +28,17 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 14px 0;
       position: sticky;
       top: 0;
       background: rgba(5, 7, 6, 0.92);
-      backdrop-filter: blur(10px);
-      z-index: 20;
+      backdrop-filter: blur(12px);
+      z-index: 30;
     }
     .nav {
       display: flex;
@@ -49,24 +54,64 @@
       font-size: 1.15rem;
       letter-spacing: -0.02em;
     }
-    .badge-u4 {
-      background: var(--green);
-      color: #041108;
-      font-weight: 900;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
     .nav-links {
       display: flex;
-      gap: 16px;
+      align-items: center;
+      gap: 18px;
       font-size: 0.9rem;
       color: var(--muted);
     }
     .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--green) !important;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .nav-cta:hover {
+      background: rgba(34, 197, 94, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
     .hero {
-      padding: 56px 0 40px;
+      padding: 36px 0 44px;
       text-align: center;
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      margin-bottom: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(34, 197, 94, 0.08);
+    }
+    .hero-visual img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero-overlay-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      background: rgba(5, 7, 6, 0.82);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      backdrop-filter: blur(8px);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
     .pill {
       display: inline-block;
@@ -79,29 +124,71 @@
       text-transform: uppercase;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     h1 {
-      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       line-height: 1.12;
       font-weight: 900;
       letter-spacing: -0.03em;
-      max-width: 760px;
-      margin: 0 auto 16px;
+      max-width: 780px;
+      margin: 0 auto 14px;
     }
     h1 span { color: var(--green); }
     .sub {
       color: var(--muted);
       font-size: 1.05rem;
-      max-width: 600px;
-      margin: 0 auto 28px;
+      max-width: 640px;
+      margin: 0 auto 26px;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #031107;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 22px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--green);
+      transform: translateY(-1px);
+    }
+
+    /* Beta Box */
     .cta-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
       text-align: left;
     }
@@ -159,8 +246,8 @@
       font-size: 0.86rem;
     }
     .wire {
-      margin: 26px auto 0;
-      max-width: 680px;
+      margin: 24px auto 0;
+      max-width: 720px;
       background: #0b100d;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -170,6 +257,7 @@
       gap: 10px;
       font-size: 0.85rem;
       color: var(--muted);
+      text-align: left;
     }
     .wire-tag {
       background: rgba(245, 158, 11, 0.15);
@@ -181,36 +269,175 @@
       letter-spacing: 0.04em;
       flex-shrink: 0;
     }
-    .section { padding: 36px 0; }
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
+
+    /* Showcase Sections */
+    .showcase-intro {
+      text-align: center;
+      padding: 44px 0 18px;
+      border-top: 1px solid var(--border);
     }
-    .grid {
+    .showcase-intro h2 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .showcase-intro p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .pillar {
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(30, 42, 35, 0.65);
+    }
+    .pillar:last-of-type { border-bottom: none; }
+    .pillar-head {
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+    .pillar-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .pillar-kicker.amber { color: var(--amber); }
+    .pillar-head h3 {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .pillar-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Phone Showcase Grids */
+    .phone-grid-2 {
       display: grid;
       grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 720px) {
+      .phone-grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .phone-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 820px) {
+      .phone-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .phone-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .phone-card:hover {
+      border-color: rgba(34, 197, 94, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 197, 94, 0.08);
+    }
+    .phone-frame {
+      background: #020302;
+      border: 2px solid #222e27;
+      border-radius: 26px;
+      padding: 6px;
+      overflow: hidden;
+      max-width: 340px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    }
+    .phone-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 20px;
+    }
+    .phone-meta {
+      text-align: left;
+      padding: 0 4px 2px;
+    }
+    .phone-meta h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .phone-meta p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Driver Care Spotlight Layout */
+    .care-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 780px) {
+      .care-split { grid-template-columns: 350px 1fr; }
+    }
+    .care-points {
+      display: grid;
       gap: 14px;
     }
-    @media (min-width: 680px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .card {
+    .care-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
     }
-    .card h3 {
-      font-size: 1.02rem;
+    .care-item h4 {
+      font-size: 1rem;
+      font-weight: 800;
       margin-bottom: 6px;
       color: var(--text);
     }
-    .card p {
-      font-size: 0.9rem;
+    .care-item p {
+      font-size: 0.88rem;
       color: var(--muted);
     }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      margin: 28px 0 12px;
+      background: linear-gradient(145deg, #0d1611 0%, #090d0b 100%);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+    .bottom-cta h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .bottom-cta p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 22px;
+      font-size: 0.96rem;
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       margin-top: 40px;
@@ -232,26 +459,38 @@
   <header>
     <div class="wrap nav">
       <a class="brand" href="/">
-        
         <img src="logoAlpha.png" alt="Uzo 4" style="height: 44px; width: auto; display: block;">
       </a>
       <nav class="nav-links">
-        <a href="#features">Features</a>
+        <a href="#cockpit">Cockpit</a>
+        <a href="#tax-fuel">Tax &amp; Fuel</a>
+        <a href="#road-iq">Road IQ 100</a>
         <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
+        <a class="nav-cta" href="https://app.uzo4.com" target="_blank" rel="noopener">Launch App</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="pill">Android Closed Beta • US Drivers</div>
+      <div class="hero-visual">
+        <img src="hero-banner.png" alt="Uzo 4 — Never Drive Alone">
+        <div class="hero-overlay-tag">Uzo 4 • The Automotive Cockpit for Rideshare Drivers</div>
+      </div>
+
+      <div class="pill">Live Web App &amp; Android Closed Beta • US Drivers</div>
       <h1>Stop Guessing Surges. Stop Overpaying Taxes. <span>Drive Smarter Every Shift.</span></h1>
       <p class="sub">
-        Uzo 4 is the built-for-drivers co-pilot combining instant trip math, grounded corridor strategy, receipt-backed tax logs, and driver wellness in one clean mobile workspace.
+        Uzo 4 is the built-for-drivers co-pilot combining instant offer math, live GPS staging and neighborhood safety, 2026 audit-ready tax logging, and Road IQ training in one dark automotive cockpit.
       </p>
 
-      <div class="cta-box">
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://app.uzo4.com" target="_blank" rel="noopener">Open Uzo 4 Web App</a>
+        <a class="btn-secondary" href="#beta-signup">Join Google Play Beta</a>
+      </div>
+
+      <div id="beta-signup" class="cta-box">
         <form id="betaForm">
           <label for="testerEmail">Join the Android Closed Test (Google Play Email)</label>
           <div class="form-row">
@@ -265,29 +504,178 @@
 
       <div class="wire">
         <span class="wire-tag">UZO WIRE</span>
-        <span>Know your hourly net and per-mile floor before accepting long deadhead runs.</span>
+        <span>Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
       </div>
     </section>
 
-    <section id="features" class="section">
-      <h2 class="section-title">Built for Real Shifts</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Ride &amp; Reserve Analyzer</h3>
-          <p>Break down net hourly pay, per-mile floors, and return-to-base deadhead costs before committing to a trip.</p>
+    <!-- V1 Product Showcase Intro -->
+    <section id="cockpit" class="showcase-intro">
+      <h2>Built Like a Cockpit. Priced Like a Business.</h2>
+      <p>Every screen inside Uzo 4 V1 is engineered for split-second decisions on the road—no clutter, no guesswork, and zero wasted miles.</p>
+    </section>
+
+    <!-- Pillar 1: Cortex & Offer Verdict -->
+    <section class="pillar">
+      <div class="pillar-head">
+        <span class="pillar-kicker">01 • Cortex Command &amp; Offer Verdict</span>
+        <h3>Protect Your Hourly Floor Before You Tap Accept</h3>
+        <p>Slide through Strategy, Reserve Economics, and Analyze Ride in a tactile 3D Cover Flow cockpit. When a $19 Comfort ping runs 40 miles and drops your real pace to $28.50/hr, Ranger flags an instant SKIP and shows the exact surge required to clear your floor.</p>
+      </div>
+      <div class="phone-grid-2">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-cortex-strategy.png" alt="Uzo 4 Cortex Strategy Hub" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Cortex Hub (Level 2)</h4>
+            <p>Switch between Analyze Ride, Strategy, and Reserve Economics with your live hourly floor locked in view.</p>
+          </div>
         </div>
-        <div class="card">
-          <h3>Grounded Corridor Strategy</h3>
-          <p>Plan shift windows with realistic local demand reads instead of chasing fading surge ghosts.</p>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-ranger-ride-verdict.png" alt="Uzo 4 Ranger Offer Verdict SKIP" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Instant SKIP &amp; Surge Math</h4>
+            <p>Exposes hidden deadhead drag on $0.47/mi offers and calculates what surge bonus makes the trip worthwhile.</p>
+          </div>
         </div>
-        <div class="card">
-          <h3>Tax Log &amp; Proof Vault</h3>
-          <p>Capture fuel, maintenance, and shift expense records cleanly so tax season never catches you scrambling.</p>
+      </div>
+    </section>
+
+    <!-- Pillar 2: Destination & Staging -->
+    <section class="pillar">
+      <div class="pillar-head">
+        <span class="pillar-kicker">02 • Live GPS Staging &amp; Safety Radar</span>
+        <h3>Know Where to Stage—and Where Not to Idle</h3>
+        <p>Check in-app distance and ETA, read live neighborhood safety context before late-night stops, and jump straight to 24-hour well-lit staging hubs across your metro corridor.</p>
+      </div>
+      <div class="phone-grid-2">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-destination-staging.png" alt="Uzo 4 Destination and Neighborhood Safety Briefing" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Neighborhood Safety &amp; Local Context</h4>
+            <p>Street-level green, amber, and red zone readouts warn against idling in quiet residential blocks late at night.</p>
+          </div>
         </div>
-        <div class="card">
-          <h3>Uzo Academy &amp; Orbit</h3>
-          <p>Sharpen your Road IQ, protect your back with quick driver stretches, and organize repeat private contacts.</p>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-staging-map.png" alt="Uzo 4 Dark Map and Preset Staging Hubs" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Dark Map Radar &amp; Preset Hubs</h4>
+            <p>One-tap routing to 24-hour travel centers and high-demand luxury, airport, and retail staging corridors.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Pillar 3: Quick Gas Stop & Tax Log -->
+    <section id="tax-fuel" class="pillar">
+      <div class="pillar-head">
+        <span class="pillar-kicker amber">03 • Fuel Finder &amp; 2026 Tax Snap</span>
+        <h3>Find Cheap Fuel. Log Every Receipt in One Tap.</h3>
+        <p>Filter nearby stations within 5 to 15 miles and bridge pump stops straight into your Tax Log. Capture receipts with AI Scan and keep clean, dated records built for the 2026 IRS split mileage rate (72.5¢/mi H1 · 76¢/mi H2) with instant CSV export.</p>
+      </div>
+      <div class="phone-grid-2">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-quick-gas-stop.png" alt="Uzo 4 Quick Gas Stop Station Finder" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Quick Gas Stop Finder</h4>
+            <p>Compare nearby stations by brand and radius, launch turn-by-turn navigation, or log fuel straight to taxes.</p>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-quick-expense-log.png" alt="Uzo 4 One-Tap Business Expense and Receipt Snap" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>One-Tap Tax &amp; Mileage Snap</h4>
+            <p>Log Gas, Maintenance, Car Wash, Tolls, or Phone Mount expenses in seconds with AI Scan and receipt photo proof.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 4: Hazard & Driver Care -->
+    <section class="pillar">
+      <div class="pillar-head">
+        <span class="pillar-kicker">04 • Hazard &amp; Driver Care</span>
+        <h3>Built to Protect the Driver Behind the Wheel</h3>
+        <p>Long shifts wear down focus and reaction time. Uzo 4 keeps break timers, roadside incident logs, and emergency tools one tap away.</p>
+      </div>
+      <div class="care-split">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-hazard-driver-care.png" alt="Uzo 4 Hazard and Driver Care Screen" loading="lazy">
+          </div>
+        </div>
+        <div class="care-points">
+          <div class="care-item">
+            <h4>15-Minute Rest Break Timer</h4>
+            <p>Start a dedicated reset countdown during marathon weekend shifts to fight driver fatigue and stay sharp.</p>
+          </div>
+          <div class="care-item">
+            <h4>One-Tap Incident &amp; Dashcam Log</h4>
+            <p>Timestamp passenger incidents, saved dashcam clips, road hazards, or vehicle issues with street notes—plus direct Emergency 911 access.</p>
+          </div>
+          <div class="care-item">
+            <h4>Direct Roadside-to-Tax Bridge</h4>
+            <p>Jump straight from a breakdown or tow event into your Tax Log so repair receipts never get misplaced.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillar 5: Core Academy & Road IQ 100 -->
+    <section id="road-iq" class="pillar">
+      <div class="pillar-head">
+        <span class="pillar-kicker amber">05 • Core Academy &amp; Driver Lab</span>
+        <h3>Can You Beat All 100 Street Scenarios?</h3>
+        <p>Master 10 modules of floor discipline, practice back-saving posture rules, and test your instincts inside Road IQ 100—100 Fisher-Yates shuffled real-world rider, stop, and cancel traps.</p>
+      </div>
+      <div class="phone-grid-3">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-academy-driver-lab.png" alt="Uzo 4 Core Curriculum and Driver Lab" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Driver Lab &amp; 10-Module Academy</h4>
+            <p>Structured training across pricing floors, ergonomics, wellness stretches, and driver certification.</p>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-road-iq-quiz.png" alt="Uzo 4 Road IQ 100 Interactive Quiz" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Road IQ 100 Arena</h4>
+            <p>Tackle shuffled multi-stop, wait-time, and rider boundary traps with instant Ranger coaching takeaways.</p>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="shot-academy-lesson.png" alt="Uzo 4 New Driver Foundations Lesson" loading="lazy">
+          </div>
+          <div class="phone-meta">
+            <h4>Golden Floor Playbooks</h4>
+            <p>Learn why passing a weak $9 ping keeps your car open for the $35+ profitable run arriving 60 seconds later.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="bottom-cta">
+      <h2>Ready to Drive Smarter Every Shift?</h2>
+      <p>Run Uzo 4 right now in your browser or request your Google Play closed beta invite for Android.</p>
+      <div class="hero-actions" style="margin-bottom: 0;">
+        <a class="btn-primary" href="https://app.uzo4.com" target="_blank" rel="noopener">Launch Web App</a>
+        <a class="btn-secondary" href="#beta-signup">Request Android Beta</a>
       </div>
     </section>
   </main>
@@ -298,7 +686,7 @@
       <div class="foot-links">
         <a href="/privacy">Privacy Policy</a>
         <a href="/terms">Terms of Use</a>
-        <a href="mailto:chibuzorvalagu@gmail.com">Contact</a>
+        <a href="mailto:support@uzo4.com">support@uzo4.com</a>
       </div>
     </div>
   </footer>
@@ -313,7 +701,7 @@
       const body = encodeURIComponent("Please add my Google Play email to the Uzo 4 closed test:\n\n" + email);
       msg.style.display = "block";
       msg.textContent = "Opening your email app to confirm " + email + " for the Uzo 4 Android closed test...";
-      window.location.href = "mailto:chibuzorvalagu@gmail.com?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:support@uzo4.com?subject=" + subject + "&body=" + body;
     });
   </script>
 </body>
