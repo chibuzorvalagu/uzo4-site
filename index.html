@@ -514,14 +514,6 @@
       border-radius: 20px;
     }
 
-    .phone-frame.modal-crop {
-      max-height: 460px;
-    }
-
-    .phone-frame.modal-crop img {
-      margin-top: -115px;
-    }
-
     .phone-meta {
       text-align: left;
       padding: 0 4px 2px;
@@ -812,7 +804,7 @@
           </div>
         </div>
         <div class="phone-card">
-          <div class="phone-frame modal-crop">
+          <div class="phone-frame">
             <img src="shot-quick-expense-log.png" alt="Uzo 4 One-Tap Business Expense and Receipt Snap" loading="lazy" />
           </div>
           <div class="phone-meta">
@@ -915,12 +907,11 @@
   </footer>
 
   <!-- Fixed Bottom Green Uzo Wire Ticker -->
-  <!-- EDIT HERE: UZO WIRE MESSAGES (update text inside each span and keep both sets matched for seamless scrolling) -->
   <div class="wire-dock" role="region" aria-label="Uzo Wire">
     <div class="wire-dock-inner">
       <span class="wire-tag">UZO WIRE</span>
       <div class="wire-track-wrap">
-        <div class="wire-track">
+        <div id="uzoWireTrack" class="wire-track">
           <span>Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
           <span>Stage smart, skip deadhead traps, and snap every fuel and maintenance receipt for tax time.</span>
           <span>Android Closed Beta live on Google Play for approved testers. Zero driver account logins required.</span>
@@ -946,6 +937,38 @@
       msg.textContent = "Opening your email app to confirm " + email + " for the Uzo 4 Android closed test...";
       window.location.href = "mailto:support@uzo4.com?subject=" + subject + "&body=" + body;
     });
+
+    (function loadUzoWire() {
+      var track = document.getElementById("uzoWireTrack");
+      if (!track) return;
+      fetch("/wire.json?v=" + Date.now())
+        .then(function (res) {
+          if (!res.ok) throw new Error("Wire unavailable");
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.messages) || data.messages.length === 0) return;
+          track.innerHTML = "";
+          var items = data.messages.filter(function (m) {
+            return typeof m === "string" && m.trim().length > 0;
+          });
+          if (items.length === 0) return;
+          items.forEach(function (text) {
+            var span = document.createElement("span");
+            span.textContent = text;
+            track.appendChild(span);
+          });
+          items.forEach(function (text) {
+            var clone = document.createElement("span");
+            clone.textContent = text;
+            clone.setAttribute("aria-hidden", "true");
+            track.appendChild(clone);
+          });
+        })
+        .catch(function () {
+          /* Keep built-in fallback messages if wire.json is unreachable */
+        });
+    })();
   </script>
 </body>
 </html>
