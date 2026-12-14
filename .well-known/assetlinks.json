@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.uzo4.com",
+      "sha256_cert_fingerprints": [
+        "63:BA:5D:4D:73:20:00:30:36:11:B7:9D:DD:A7:8D:A5:29:CB:7A:42:E3:84:1D:7B:0F:86:76:52:0E:D8:17:57",
+        "A2:04:B3:93:12:50:E4:1A:C3:26:40:04:DC:8A:64:69:9D:52:A9:6F:36:F3:CF:57:B8:C0:7E:B5:9A:83:15:5B",
+        "E7:5F:4E:C5:2E:05:B0:F0:28:C7:F4:E0:3C:55:A6:42:2C:60:05:37:56:F6:D1:6C:49:1E:5C:86:B7:82:B4:86"
+      ]
+    }
+  }
+]
