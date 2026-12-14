@@ -234,10 +234,10 @@
     }
 
     .tester-note {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin: 0 auto 22px;
-      max-width: 520px;
+      max-width: 580px;
     }
 
     .tester-note strong {
@@ -676,7 +676,7 @@
         <a href="#tax-fuel">Tax &amp; Fuel</a>
         <a href="#road-iq">Road IQ 100</a>
         <a href="/privacy">Privacy</a>
-        <a class="nav-cta" href="https://play.google.com/apps/testing/app.uzo4.com" target="_blank" rel="noopener">Launch App</a>
+        <a class="nav-cta" href="https://play.google.com/apps/testing/app.uzo4.com" target="_blank" rel="noopener">Android Beta</a>
       </nav>
     </div>
   </header>
@@ -689,26 +689,26 @@
         <div class="hero-overlay-tag">Uzo 4 | The Automotive Cockpit for Rideshare Drivers</div>
       </div>
 
-      <div class="pill">Android Closed Beta | US Drivers</div>
+      <div class="pill">Closed Beta | Android Live · iOS Invite Only</div>
       <h1>Stop Guessing Surges. Stop Overpaying Taxes. <span>Drive Smarter Every Shift.</span></h1>
       <p class="sub">
         Uzo 4 is the built-for-drivers co-pilot combining instant offer math, live GPS staging and neighborhood safety, audit-ready tax logging, and Road IQ training in one dark automotive cockpit.
       </p>
 
       <div class="hero-actions">
-        <a class="btn-primary" href="https://play.google.com/apps/testing/app.uzo4.com" target="_blank" rel="noopener">Launch App (Android Beta)</a>
-        <a class="btn-secondary" href="#beta-signup">Request Tester Access</a>
+        <a class="btn-primary" href="https://play.google.com/apps/testing/app.uzo4.com" target="_blank" rel="noopener">Android Beta (Google Play)</a>
+        <a class="btn-secondary" href="mailto:support@uzo4.com?subject=Uzo%204%20iOS%20TestFlight%20Access">iOS Beta (Invite Only)</a>
       </div>
-      <p class="tester-note"><strong>Approved Android beta testers only.</strong> Need access? Submit your Google Play email below. iOS TestFlight coming soon.</p>
+      <p class="tester-note"><strong>Approved testers only.</strong> Android testers opt in with an approved Google account. iOS TestFlight is invite-only by email once Apple review finishes.</p>
 
       <div id="beta-signup" class="cta-box">
         <form id="betaForm">
-          <label for="testerEmail">Join the Android Closed Test (Google Play Email)</label>
+          <label for="testerEmail">Request Closed Beta Access (Android Google Play or iOS Email)</label>
           <div class="form-row">
             <input id="testerEmail" name="email" type="email" placeholder="you@gmail.com" required />
-            <button type="submit">Request Beta Access</button>
+            <button type="submit">Request Access</button>
           </div>
-          <p class="helper">Use your Google Play account email so we can whitelist your Android device.</p>
+          <p class="helper">Android: enter your Google Play account email. iOS: enter your email for invite-only TestFlight approval.</p>
           <div id="statusMsg" class="status-msg"></div>
         </form>
       </div>
@@ -886,12 +886,12 @@
     <!-- Final CTA Banner -->
     <section class="bottom-cta">
       <h2>Ready to Drive Smarter Every Shift?</h2>
-      <p>Approved Android beta testers can launch Uzo 4 on Google Play right now, or submit your Google Play email above to get whitelisted.</p>
+      <p>Approved Android beta testers can opt in on Google Play right now. iOS TestFlight access is invite-only by email once Apple finishes review.</p>
       <div class="hero-actions">
-        <a class="btn-primary" href="https://play.google.com/apps/testing/app.uzo4.com" target="_blank" rel="noopener">Launch App (Android Beta)</a>
-        <a class="btn-secondary" href="#beta-signup">Request Tester Access</a>
+        <a class="btn-primary" href="https://play.google.com/apps/testing/app.uzo4.com" target="_blank" rel="noopener">Android Beta (Google Play)</a>
+        <a class="btn-secondary" href="mailto:support@uzo4.com?subject=Uzo%204%20iOS%20TestFlight%20Access">iOS Beta (Invite Only)</a>
       </div>
-      <p class="tester-note"><strong>Approved Android beta testers only.</strong> iOS TestFlight coming soon.</p>
+      <p class="tester-note"><strong>Approved testers only.</strong> Android opt-in requires an approved Google account; iOS invites go out by email after review.</p>
     </section>
   </main>
 
@@ -931,10 +931,10 @@
       if (!emailInput || !msg) return;
       var email = emailInput.value.trim();
       if (!email) return;
-      var subject = encodeURIComponent("Uzo 4 Android Beta Tester Request");
-      var body = encodeURIComponent("Please add my Google Play email to the Uzo 4 closed test:\n\n" + email);
+      var subject = encodeURIComponent("Uzo 4 Closed Beta Tester Request");
+      var body = encodeURIComponent("Please review my email for Uzo 4 closed beta access (Android Google Play or iOS TestFlight):\n\n" + email);
       msg.style.display = "block";
-      msg.textContent = "Opening your email app to confirm " + email + " for the Uzo 4 Android closed test...";
+      msg.textContent = "Opening your email app to send " + email + " for Uzo 4 closed beta access...";
       window.location.href = "mailto:support@uzo4.com?subject=" + subject + "&body=" + body;
     });
 
