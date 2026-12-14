@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Uzo 4 | Never Drive Alone | Drive Smarter Every Shift</title>
-  <meta name="description" content="Stop Guessing Surges. Stop Overpaying Taxes. Drive Smarter Every Shift with Uzo 4." />
+  <meta name="description" content="Stop Guessing Surges. Stop Overpaying Taxes. Drive Smarter Every Shift with Uzo 4 for Rideshare and Delivery Drivers." />
   <style>
     :root {
       --bg: #050706;
@@ -188,7 +188,7 @@
     .sub {
       color: var(--muted);
       font-size: 1.05rem;
-      max-width: 640px;
+      max-width: 660px;
       margin: 0 auto 24px;
     }
 
@@ -337,7 +337,7 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       overflow: hidden;
     }
 
@@ -351,18 +351,22 @@
       letter-spacing: 0.06em;
       white-space: nowrap;
       flex-shrink: 0;
+      z-index: 2;
     }
 
     .wire-track-wrap {
       overflow: hidden;
       flex: 1;
       white-space: nowrap;
+      mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 16px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16px, #000 calc(100% - 16px), transparent 100%);
     }
 
     .wire-track {
       display: inline-flex;
       align-items: center;
       gap: 36px;
+      padding-left: 16px;
       font-size: 0.84rem;
       font-weight: 800;
       color: #050706;
@@ -686,13 +690,13 @@
     <section class="hero">
       <div class="hero-visual">
         <img src="hero-banner.png" alt="Uzo 4 Never Drive Alone" />
-        <div class="hero-overlay-tag">Uzo 4 | The Automotive Cockpit for Rideshare Drivers</div>
+        <div class="hero-overlay-tag">Uzo 4 | The Automotive Cockpit for Rideshare &amp; Delivery Drivers</div>
       </div>
 
       <div class="pill">Closed Beta | Android Live · iOS Invite Only</div>
       <h1>Stop Guessing Surges. Stop Overpaying Taxes. <span>Drive Smarter Every Shift.</span></h1>
       <p class="sub">
-        Uzo 4 is the built-for-drivers co-pilot combining instant offer math, live GPS staging and neighborhood safety, audit-ready tax logging, and Road IQ training in one dark automotive cockpit.
+        Uzo 4 is the built-for-drivers co-pilot for Uber, Lyft, DoorDash, and Instacart, combining instant offer math, live GPS staging and neighborhood safety, audit-ready tax logging, and Road IQ training in one dark automotive cockpit.
       </p>
 
       <div class="hero-actions">
@@ -716,9 +720,9 @@
 
     <!-- Positioning Strip -->
     <section class="why-switch">
-      <h2>Why Drivers Switch to Uzo 4</h2>
+      <h2>Why Rideshare &amp; Delivery Drivers Switch to Uzo 4</h2>
       <p>
-        Most drivers juggle four separate apps just to grade offers, track receipts, and find safe places to stage. Uzo 4 is the first unified driver cockpit built to protect your hourly floor, your vehicle, your spine, and your tax deductions, with zero driver account logins required.
+        Most drivers juggle four separate apps just to grade rideshare and delivery offers, track receipts, and find safe places to stage. Uzo 4 is the first unified driver cockpit built to protect your hourly floor, your vehicle, your spine, and your tax deductions, with zero driver account logins required.
       </p>
     </section>
 
@@ -733,7 +737,7 @@
       <div class="pillar-head">
         <span class="pillar-kicker">01 | Cortex Command &amp; Offer Verdict</span>
         <h3>Protect Your Hourly Floor Before You Tap Accept</h3>
-        <p>Slide through Strategy, Reserve Economics, and Analyze Ride in a tactile 3D Cover Flow cockpit. When a $19 Comfort ping runs 40 miles and drops your real pace to $28.50/hr, Ranger flags an instant SKIP and shows the exact surge required to clear your floor.</p>
+        <p>Slide through Strategy, Reserve Economics, and Analyze Offer in a tactile 3D Cover Flow cockpit across Uber, Lyft, DoorDash, and Instacart. When a $19 run spans 40 miles and drops your real pace to $28.50/hr, Ranger flags an instant SKIP and shows the exact bonus required to clear your floor.</p>
       </div>
       <div class="phone-grid-2">
         <div class="phone-card">
@@ -742,7 +746,7 @@
           </div>
           <div class="phone-meta">
             <h4>Cortex Hub (Level 2)</h4>
-            <p>Switch between Analyze Ride, Strategy, and Reserve Economics with your live hourly floor locked in view.</p>
+            <p>Switch between Analyze Offer, Strategy, and Reserve Economics with your live hourly floor locked in view.</p>
           </div>
         </div>
         <div class="phone-card">
@@ -751,7 +755,7 @@
           </div>
           <div class="phone-meta">
             <h4>Instant SKIP &amp; Surge Math</h4>
-            <p>Exposes hidden deadhead drag on $0.47/mi offers and calculates what surge bonus makes the trip worthwhile.</p>
+            <p>Exposes hidden deadhead drag on low per-mile pings and calculates what surge or tip makes the run worthwhile.</p>
           </div>
         </div>
       </div>
@@ -762,7 +766,7 @@
       <div class="pillar-head">
         <span class="pillar-kicker">02 | Live GPS Staging &amp; Safety Radar</span>
         <h3>Know Where to Stage and Where Not to Idle</h3>
-        <p>Check in-app distance and ETA, read live neighborhood safety context before late-night stops, and jump straight to 24-hour well-lit staging hubs across your metro corridor.</p>
+        <p>Check in-app distance and ETA, read live neighborhood safety context before late-night drop-offs, and jump straight to 24-hour well-lit staging hubs across your metro corridor.</p>
       </div>
       <div class="phone-grid-2">
         <div class="phone-card">
@@ -835,7 +839,7 @@
           </div>
           <div class="care-item">
             <h4>One-Tap Incident &amp; Dashcam Log</h4>
-            <p>Timestamp passenger incidents, saved dashcam clips, road hazards, or vehicle issues with street notes, plus direct Emergency 911 access.</p>
+            <p>Timestamp passenger or delivery incidents, saved dashcam clips, road hazards, or vehicle issues with street notes, plus direct Emergency 911 access.</p>
           </div>
           <div class="care-item">
             <h4>Direct Roadside-to-Tax Bridge</h4>
@@ -850,7 +854,7 @@
       <div class="pillar-head">
         <span class="pillar-kicker amber">05 | Core Academy &amp; Driver Lab</span>
         <h3>Can You Beat All 100 Street Scenarios?</h3>
-        <p>Master 10 modules of floor discipline, practice back-saving posture rules, and test your instincts inside Road IQ 100, featuring 100 shuffled real-world rider, stop, and cancel traps.</p>
+        <p>Master 10 modules of floor discipline, practice back-saving posture rules, and test your instincts inside Road IQ 100, featuring 100 shuffled real-world rider, delivery, stop, and cancel traps.</p>
       </div>
       <div class="phone-grid-3">
         <div class="phone-card">
@@ -868,7 +872,7 @@
           </div>
           <div class="phone-meta">
             <h4>Road IQ 100 Arena</h4>
-            <p>Tackle shuffled multi-stop, wait-time, and rider boundary traps with instant Ranger coaching takeaways.</p>
+            <p>Tackle shuffled multi-stop, wait-time, and order boundary traps with instant Ranger coaching takeaways.</p>
           </div>
         </div>
         <div class="phone-card">
@@ -912,10 +916,10 @@
       <span class="wire-tag">UZO WIRE</span>
       <div class="wire-track-wrap">
         <div id="uzoWireTrack" class="wire-track">
-          <span>Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
+          <span>Know your true hourly net and per-mile floor before accepting long rideshare or delivery runs.</span>
           <span>Stage smart, skip deadhead traps, and snap every fuel and maintenance receipt for tax time.</span>
           <span>Android Closed Beta live on Google Play for approved testers. Zero driver account logins required.</span>
-          <span aria-hidden="true">Know your true hourly net and per-mile floor before accepting long deadhead runs.</span>
+          <span aria-hidden="true">Know your true hourly net and per-mile floor before accepting long rideshare or delivery runs.</span>
           <span aria-hidden="true">Stage smart, skip deadhead traps, and snap every fuel and maintenance receipt for tax time.</span>
           <span aria-hidden="true">Android Closed Beta live on Google Play for approved testers. Zero driver account logins required.</span>
         </div>
